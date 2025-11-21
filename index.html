@@ -309,7 +309,20 @@
             
             document.body.style.overflow = 'hidden'; // Prevent body scroll
         }
-        
+        function closeModal() {
+            // Hide Modal (Animation)
+            modalBackdrop.classList.add('opacity-0');
+            modalPanel.classList.remove('opacity-100', 'translate-y-0', 'sm:scale-100');
+            modalPanel.classList.add('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restore body scroll
+            }, 300);
+        }
+
+        // Close modal on outside click
+        modalBackdrop.addEventListener('click', closeModal);
 
         // Initial Render
         renderFoods(foods);
